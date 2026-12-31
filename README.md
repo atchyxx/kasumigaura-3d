@@ -1,8 +1,8 @@
 # 霞ヶ浦・土浦 リアル空撮
 
-国土地理院の標高・航空写真・ベクトル地図から、土浦の湖畔をBlenderで組み立て、Three.jsで飛び回れるようにした作品です。中心の約3km四方を細かく作り、霞ヶ浦の広がりと筑波山を遠景に入れています。
+国土地理院の標高・航空写真・ベクトル地図から、土浦の湖畔をBlenderで組み立て、Three.jsで飛び回れるようにした作品です。中心の約3km四方を細かく作り、霞ヶ浦の全体と筑波山を遠景に入れています。Three.js版では、湖全体を見渡す5つの視点と、土浦の街の7つの視点を選べます。高い所で「自動飛行」を押すと湖の上空を、低い所で押すと土浦の街を一周します。
 
-**ブラウザで見る：** https://atchyxx.github.io/kasumigaura-3d/ （最初に約60MBを読み込みます）
+**ブラウザで見る：** https://atchyxx.github.io/kasumigaura-3d/ （最初に約66MBを読み込みます）
 
 | ファイル | 内容 |
 |---|---|
@@ -10,14 +10,14 @@
 | `霞ヶ浦.blend` | Blender版（写真は `data/build/` を参照するので、フォルダごと移動する） |
 | `霞ヶ浦_1_土浦から湖_4K.png` `霞ヶ浦_2_湖から筑波山_4K.png` | 4K静止画 |
 | `index.html` | 公開ページの入口（`web/` へ移動する） |
-| `web/` | Three.js版の中身（最初に約60MBを読み込む） |
+| `web/` | Three.js版の中身（最初に約66MBを読み込む） |
 | `src/` `build_all.sh` | 作るためのプログラム |
 
 ## 作り直す順番
 
 `PY=/Applications/Blender.app/Contents/Resources/5.3/python/bin/python3.13` として、
 
-1. `python3 -I src/fetch.py`（データ取得、約58MB）
+1. `python3 -I src/fetch.py`（データ取得、約67MB）
 2. `$PY src/prep.py main`、`$PY src/prep.py photo core`（`mid` `far` も同じ）
 3. `$PY src/color.py mid`、`$PY src/color.py far`（写真の継ぎ目と色むらの補正）
 4. `$PY src/buildings.py`（建物の形と高さ）
@@ -37,6 +37,8 @@
 - 橋と高架の高さ、川と水路の水面の高さ（元の標高データに川面の値がないため、湖面に合わせた）
 - 霞ヶ浦総合公園の風車：位置は航空写真、形と高さは簡略化した推定
 - 帆引き船3そうは演出（実際の運航の場所・時期ではない）
+- 湖全体の夜景：幹線道路の位置と、衛星写真で市街地に見える範囲から推定
+- 湖のまわりの外側（約130km四方）は、粗い衛星写真を平らに敷いたもの（起伏なし）
 - 夜景：街灯約1.3万本は実際の道路に沿って並べた推定。窓明かり、遠くの街の灯り、月明かり、星も実際の配置ではない
 - 写真の撮影時期の違いによる継ぎ目と色むらを補正（少し残る）
 - Three.js版の太陽は5月上旬の位置
@@ -44,6 +46,7 @@
 ## 出典
 
 - 標高・航空写真・地図：[国土地理院 地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)（標高タイル、全国最新写真）、国土地理院最適化ベクトルタイルを加工して作成
+- 遠方の衛星写真：データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）
 - 3D表示：[Three.js](https://threejs.org/)（MIT License）
 
 2026年12月31日に取得したデータです。公開するときは、出典の表示を残し、データの利用規約を確認してください。

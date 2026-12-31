@@ -3,6 +3,7 @@ import math,os,urllib.request,urllib.error,threading
 from concurrent.futures import ThreadPoolExecutor
 ROOT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data')
 CORE=(140.1930,36.0620,140.2310,36.0900); MID=(140.115,36.000,140.309,36.152); WIDE=(140.05,35.90,140.60,36.27)
+OUTER=(139.54,35.44,141.05,36.63)   # 湖全体の視点で見える、いちばん外側
 TOWN=(140.1665,36.0435,140.2575,36.1085)   # 建物を置く範囲(約8×7km)
 LIMIT=150e6; total=0; lock=threading.Lock()
 def get(url,path):
@@ -33,3 +34,4 @@ if __name__=='__main__':
     run('dem5a_png',15,CORE,'png','dem'); run('dem_png',14,CORE,'png','dem'); run('dem_png',13,WIDE,'png','dem')
     run('optimal_bvmap-v1',16,TOWN,'pbf','map'); run('optimal_bvmap-v1',14,MID,'pbf','map'); run('optimal_bvmap-v1',12,WIDE,'pbf','map')
     run('seamlessphoto',18,CORE,'jpg','photo'); run('seamlessphoto',16,MID,'jpg','photo'); run('seamlessphoto',14,WIDE,'jpg','photo')
+    run('optimal_bvmap-v1',10,OUTER,'pbf','map'); run('seamlessphoto',11,OUTER,'jpg','photo')
