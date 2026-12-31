@@ -1,0 +1,15 @@
+# src/fetch.py などで作り直せるので入れない
+data/tiles/
+data/dem/
+data/photo/
+data/conv/
+data/map/
+data/build/*.npy
+data/build/*.npz
+/build/
+node_modules/
+web/package.json
+web/package-lock.json
+*.blend1
+.DS_Store
+__pycache__/
